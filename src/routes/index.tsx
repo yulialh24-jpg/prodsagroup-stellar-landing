@@ -321,6 +321,17 @@ function Index() {
             >
               Learn More
             </button>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("contact");
+              }}
+              className="rounded-[10px] px-8 py-3.5 text-[15px] font-semibold text-brand-light underline underline-offset-4 transition-colors hover:text-foreground"
+            >
+              Book a 15-Min Call
+            </a>
+
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-9 z-10 flex justify-center">
