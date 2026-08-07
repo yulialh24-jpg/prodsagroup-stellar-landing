@@ -392,6 +392,54 @@ function Index() {
           </div>
         </section>
 
+        {/* Team */}
+        <section id="team" className="pb-[120px]">
+          <span className="eyebrow">Our Team</span>
+          <h2 className="mt-4 max-w-[20ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
+            The People Behind the Network
+          </h2>
+          <p className="mt-4 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+            Real operations, real people, moving your brand forward.
+          </p>
+          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
+            {[
+              "Warehouse operations",
+              "Team at work",
+              "Inbound logistics",
+              "Order fulfillment",
+            ].map((caption) => (
+              <figure
+                key={caption}
+                className="glass-card m-0 overflow-hidden rounded-2xl bg-muted/40"
+              >
+                <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted/60">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-muted-foreground/60"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="9" r="1.5" />
+                    <path d="m21 15-5-5L5 21" />
+                  </svg>
+                </div>
+                <figcaption className="px-4 py-3 text-[13px] text-muted-foreground">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+
+
         {/* What */}
         <section id="what" className="pb-[120px] pt-16">
           <span className="eyebrow">What We Do</span>
