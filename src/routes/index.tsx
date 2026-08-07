@@ -3,7 +3,10 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import logoAsset from "@/assets/logo.png.asset.json";
 import networkMapAsset from "@/assets/us-sa-network.png.asset.json";
-
+import teamAsset from "@/assets/warehouse-team.png.asset.json";
+import warehouseAisleAsset from "@/assets/warehouse-aisle.png.asset.json";
+import portTerminalAsset from "@/assets/port-terminal.png.asset.json";
+import inventoryScanAsset from "@/assets/inventory-scan.png.asset.json";
 
 import partnershipAsset from "@/assets/partnership-realistic.png.asset.json";
 import portAsset from "@/assets/port-sunset.png.asset.json";
