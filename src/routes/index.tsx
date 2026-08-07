@@ -321,6 +321,17 @@ function Index() {
             >
               Learn More
             </button>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("contact");
+              }}
+              className="rounded-[10px] px-8 py-3.5 text-[15px] font-semibold text-brand-light underline underline-offset-4 transition-colors hover:text-foreground"
+            >
+              Book a 15-Min Call
+            </a>
+
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-9 z-10 flex justify-center">
@@ -361,6 +372,13 @@ function Index() {
               expansion, ecommerce channels and global logistics — built to scale with the partners
               we serve.
             </p>
+            <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+              Behind every partnership is a team that treats your brand&apos;s growth as our own.
+            </p>
+            <p className="mt-5 max-w-[56ch] text-[16.5px] font-medium leading-[1.7] text-brand-light">
+              Trusted by [X]+ brands across [X] countries since [YEAR].
+            </p>
+
             <div className="mt-6 flex flex-wrap gap-2.5">
               {TAGS.map((tag) => (
                 <span
@@ -373,6 +391,54 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* Team */}
+        <section id="team" className="pb-[120px]">
+          <span className="eyebrow">Our Team</span>
+          <h2 className="mt-4 max-w-[20ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
+            The People Behind the Network
+          </h2>
+          <p className="mt-4 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+            Real operations, real people, moving your brand forward.
+          </p>
+          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
+            {[
+              "Warehouse operations",
+              "Team at work",
+              "Inbound logistics",
+              "Order fulfillment",
+            ].map((caption) => (
+              <figure
+                key={caption}
+                className="glass-card m-0 overflow-hidden rounded-2xl bg-muted/40"
+              >
+                <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted/60">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-muted-foreground/60"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="9" r="1.5" />
+                    <path d="m21 15-5-5L5 21" />
+                  </svg>
+                </div>
+                <figcaption className="px-4 py-3 text-[13px] text-muted-foreground">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+
 
         {/* What */}
         <section id="what" className="pb-[120px] pt-16">
@@ -426,7 +492,35 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* Trust / Social Proof */}
+        <section id="trust" className="pb-[120px]">
+          <div className="glass-card rounded-2xl border-brand/25 bg-navy/40 px-8 py-12">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-10">
+              {[
+                { value: "[X]+", label: "Years in Operation" },
+                { value: "[X]+", label: "Brand Partners" },
+                { value: "[X]", label: "Countries Served" },
+                { value: "[X]+", label: "SKUs Managed" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <p className="text-[clamp(30px,3.6vw,44px)] font-medium text-brand-light">
+                    {s.value}
+                  </p>
+                  <p className="mt-2.5 text-xs uppercase tracking-[0.08em] text-foreground/70">
+                    {s.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-10 text-[15px] text-muted-foreground">
+              Numbers behind the network we&apos;ve built.
+            </p>
+          </div>
+        </section>
       </div>
+
+
 
       {/* Freight banner */}
       <section className="relative h-[420px] overflow-hidden">
