@@ -478,59 +478,15 @@ function Index() {
             Operating from the United States, our network connects with partners across South
             America, Europe and Asia.
           </p>
-          <div className="glass-card rounded-[20px] p-8">
-            <svg viewBox="0 0 900 420" width="100%" className="mx-auto block max-w-[900px]">
-              {[60, 120, 180].map((r) => (
-                <circle
-                  key={r}
-                  cx="450"
-                  cy="210"
-                  r={r}
-                  fill="none"
-                  stroke="currentColor"
-                  className="text-border"
-                  strokeWidth="1"
-                />
-              ))}
-              {[
-                { d: "M450 210 L180 130", dur: "6s", rev: "normal" },
-                { d: "M450 210 L200 320", dur: "7s", rev: "reverse" },
-                { d: "M450 210 L700 300", dur: "8s", rev: "normal" },
-                { d: "M450 210 L730 110", dur: "5.5s", rev: "reverse" },
-              ].map((p) => (
-                <path
-                  key={p.d}
-                  d={p.d}
-                  stroke="var(--color-brand)"
-                  strokeWidth="1.4"
-                  strokeDasharray="4 8"
-                  style={{ animation: `dashFlow ${p.dur} linear infinite ${p.rev}` }}
-                />
-              ))}
-              <circle cx="450" cy="210" r="7" fill="var(--color-gold)" />
-              <text x="450" y="192" textAnchor="middle" fill="currentColor" fontSize="12">
-                USA — HQ
-              </text>
-              {[
-                { cx: 180, cy: 130, ty: 112, label: "Europe" },
-                { cx: 200, cy: 320, ty: 344, label: "South America" },
-                { cx: 700, cy: 300, ty: 324, label: "Asia" },
-                { cx: 730, cy: 110, ty: 92, label: "Asia Pacific" },
-              ].map((n) => (
-                <g key={n.label} className="text-muted-foreground">
-                  <circle cx={n.cx} cy={n.cy} r="5" fill="var(--color-gold)" />
-                  <text
-                    x={n.cx}
-                    y={n.ty}
-                    textAnchor="middle"
-                    fill="currentColor"
-                    fontSize="12"
-                  >
-                    {n.label}
-                  </text>
-                </g>
-              ))}
-            </svg>
+          <div className="glass-card overflow-hidden rounded-[20px] p-2">
+            <img
+              src={networkMapAsset.url}
+              alt="Distribution network connecting the United States and South America"
+              className="mx-auto block w-full max-w-[900px] rounded-[16px] object-cover"
+              width={1344}
+              height={1008}
+              loading="lazy"
+            />
           </div>
         </section>
 
