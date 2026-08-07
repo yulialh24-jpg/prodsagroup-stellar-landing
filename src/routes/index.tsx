@@ -368,17 +368,17 @@ function Index() {
               distribution solutions.
             </p>
             <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+              Headquartered in the United States, we operate at the intersection of retail
+              expansion, ecommerce channels and global logistics — built to scale with the partners
+              we serve.
+            </p>
+            <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
               Behind every partnership is a team that treats your brand&apos;s growth as our own.
             </p>
             <p className="mt-5 max-w-[56ch] text-[16.5px] font-medium leading-[1.7] text-brand-light">
               Trusted by [X]+ brands across [X] countries since [YEAR].
             </p>
 
-            <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
-              Headquartered in the United States, we operate at the intersection of retail
-              expansion, ecommerce channels and global logistics — built to scale with the partners
-              we serve.
-            </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
               {TAGS.map((tag) => (
                 <span
