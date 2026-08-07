@@ -406,39 +406,28 @@ function Index() {
           </p>
           <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
             {[
-              "Warehouse operations",
-              "Team at work",
-              "Inbound logistics",
-              "Order fulfillment",
-            ].map((caption) => (
+              { caption: "Warehouse operations", src: warehouseAisleAsset.url },
+              { caption: "Team at work", src: teamAsset.url },
+              { caption: "Inbound logistics", src: portTerminalAsset.url },
+              { caption: "Order fulfillment", src: inventoryScanAsset.url },
+            ].map(({ caption, src }) => (
               <figure
                 key={caption}
                 className="glass-card m-0 overflow-hidden rounded-2xl bg-muted/40"
               >
-                <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted/60">
-                  <svg
-                    width="40"
-                    height="40"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-muted-foreground/60"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="9" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
-                </div>
+                <img
+                  src={src}
+                  alt={caption}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
                 <figcaption className="px-4 py-3 text-[13px] text-muted-foreground">
                   {caption}
                 </figcaption>
               </figure>
             ))}
           </div>
+
         </section>
 
 
