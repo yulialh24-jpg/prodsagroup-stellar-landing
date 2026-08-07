@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import logoAsset from "@/assets/logo.png.asset.json";
-import warehouseAsset from "@/assets/americas-network.png.asset.json";
+import warehouseAsset from "@/assets/warehouse-realistic.png.asset.json";
+import partnershipAsset from "@/assets/partnership-realistic.png.asset.json";
 import portAsset from "@/assets/port-sunset.png.asset.json";
 import highwayAsset from "@/assets/highway.webp.asset.json";
 import heroVideoAsset from "@/assets/hero.mp4.asset.json";
@@ -347,6 +348,14 @@ function Index() {
             <h2 className="mt-4 max-w-[16ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
               A trusted partner behind growing brands.
             </h2>
+            <figure className="m-0 mt-5 overflow-hidden rounded-2xl">
+              <img
+                src={partnershipAsset.url}
+                alt="Business partnership meeting"
+                className="parallax-media aspect-[16/9] w-full rounded-2xl object-cover will-change-transform"
+                loading="lazy"
+              />
+            </figure>
             <p className="mt-6 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
               PRODSA GROUP LLC builds long-term commercial relationships with brands and authorized
               distributors, expanding their presence through digital channels and international
