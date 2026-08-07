@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import logoAsset from "@/assets/logo.png.asset.json";
-import warehouseAsset from "@/assets/warehouse-team.png.asset.json";
+import warehouseAsset from "@/assets/americas-network.png.asset.json";
+import portAsset from "@/assets/port-sunset.png.asset.json";
 import highwayAsset from "@/assets/highway.webp.asset.json";
 import heroVideoAsset from "@/assets/hero.mp4.asset.json";
 
@@ -525,16 +526,31 @@ function Index() {
           <h2 className="mb-13 mt-4 max-w-[18ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
             A clear path to partnership.
           </h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
-            {PROCESS.map((p) => (
-              <div key={p.n} className="glass-card rounded-2xl p-6">
-                <p className="text-[15px] font-semibold text-gold">{p.n}</p>
-                <h4 className="mb-2 mt-3 text-[17px] font-medium">{p.title}</h4>
-                <p className="text-[13.5px] text-muted-foreground">{p.body}</p>
-              </div>
-            ))}
+          <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="relative overflow-hidden rounded-[20px]">
+              <img
+                src={portAsset.url}
+                alt="Container terminal at sunset with freight being loaded"
+                loading="lazy"
+                className="h-full min-h-[360px] w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              <p className="absolute inset-x-0 bottom-0 p-6 text-[13.5px] leading-[1.6] text-muted-foreground">
+                From port to shelf — cargo moving through our partner terminals every day.
+              </p>
+            </div>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
+              {PROCESS.map((p) => (
+                <div key={p.n} className="glass-card rounded-2xl p-6">
+                  <p className="text-[15px] font-semibold text-gold">{p.n}</p>
+                  <h4 className="mb-2 mt-3 text-[17px] font-medium">{p.title}</h4>
+                  <p className="text-[13.5px] text-muted-foreground">{p.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
+
       </div>
 
       {/* CTA */}
