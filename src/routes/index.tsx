@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import logoAsset from "@/assets/logo.png.asset.json";
-import warehouseAsset from "@/assets/warehouse-realistic.png.asset.json";
+
 import partnershipAsset from "@/assets/partnership-realistic.png.asset.json";
 import portAsset from "@/assets/port-sunset.png.asset.json";
 import highwayAsset from "@/assets/highway.webp.asset.json";
@@ -336,13 +336,6 @@ function Index() {
       <div className="mx-auto max-w-[1200px] px-6">
         {/* Who */}
         <section id="who" className="flex flex-wrap items-center gap-14 py-[120px]">
-          <figure className="m-0 min-w-[320px] flex-1 overflow-hidden rounded-2xl">
-            <img
-              src={warehouseAsset.url}
-              alt="Warehouse distribution operations"
-              className="parallax-media aspect-[4/3] w-full rounded-2xl object-cover will-change-transform"
-            />
-          </figure>
           <div className="min-w-[320px] flex-1">
             <span className="eyebrow">Who We Are</span>
             <h2 className="mt-4 max-w-[16ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
