@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import logoAsset from "@/assets/logo.png.asset.json";
-import warehouseAsset from "@/assets/warehouse.webp.asset.json";
+import warehouseAsset from "@/assets/warehouse-team.png.asset.json";
 import highwayAsset from "@/assets/highway.webp.asset.json";
 import heroVideoAsset from "@/assets/hero.mp4.asset.json";
 
