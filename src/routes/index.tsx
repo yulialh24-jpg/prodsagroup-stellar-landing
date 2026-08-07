@@ -7,6 +7,7 @@ import teamAsset from "@/assets/warehouse-team.png.asset.json";
 import warehouseAisleAsset from "@/assets/warehouse-aisle.png.asset.json";
 import portTerminalAsset from "@/assets/port-terminal.png.asset.json";
 import inventoryScanAsset from "@/assets/inventory-scan.png.asset.json";
+import fulfillmentAsset from "@/assets/order-fulfillment.png.asset.json";
 
 import partnershipAsset from "@/assets/partnership-realistic.png.asset.json";
 import portAsset from "@/assets/port-sunset.png.asset.json";
@@ -409,7 +410,7 @@ function Index() {
               { caption: "Warehouse operations", src: warehouseAisleAsset.url },
               { caption: "Team at work", src: teamAsset.url },
               { caption: "Inbound logistics", src: portTerminalAsset.url },
-              { caption: "Order fulfillment", src: inventoryScanAsset.url },
+              { caption: "Order fulfillment", src: fulfillmentAsset.url },
             ].map(({ caption, src }) => (
               <figure
                 key={caption}
