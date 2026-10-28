@@ -397,9 +397,6 @@ function Index() {
             <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
               Behind every partnership is a team that treats your brand&apos;s growth as our own.
             </p>
-            <p className="mt-5 max-w-[56ch] text-[16.5px] font-medium leading-[1.7] text-brand-light">
-              Trusted by [X]+ brands across [X] countries since [YEAR].
-            </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
               {TAGS.map((tag) => (
@@ -504,31 +501,6 @@ function Index() {
           </div>
         </section>
 
-        {/* Trust / Social Proof */}
-        <section id="trust" className="pb-[120px]">
-          <div className="glass-card rounded-2xl border-brand/25 bg-navy/40 px-8 py-12">
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-10">
-              {[
-                { value: "[X]+", label: "Years in Operation" },
-                { value: "[X]+", label: "Brand Partners" },
-                { value: "[X]", label: "Countries Served" },
-                { value: "[X]+", label: "SKUs Managed" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <p className="text-[clamp(30px,3.6vw,44px)] font-medium text-brand-light">
-                    {s.value}
-                  </p>
-                  <p className="mt-2.5 text-xs uppercase tracking-[0.08em] text-foreground/70">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-10 text-[15px] text-muted-foreground">
-              Numbers behind the network we&apos;ve built.
-            </p>
-          </div>
-        </section>
       </div>
 
 
