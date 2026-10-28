@@ -250,14 +250,32 @@ function Index() {
                 {item.label}
               </a>
             ))}
+            <a
+              href="https://prodsa-supply.square.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground transition-colors hover:text-brand"
+            >
+              Catalog
+            </a>
           </div>
-          <button
-            type="button"
-            onClick={() => scrollToId("contact")}
-            className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Become a Partner
-          </button>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://prodsa-supply.square.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-foreground transition-colors hover:text-brand md:hidden"
+            >
+              Catalog
+            </a>
+            <button
+              type="button"
+              onClick={() => scrollToId("contact")}
+              className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Become a Partner
+            </button>
+          </div>
         </div>
       </nav>
 
