@@ -229,12 +229,12 @@ function Index() {
   return (
     <div className="relative overflow-x-hidden bg-background text-foreground">
       {/* Nav */}
-      <nav className="fixed inset-x-0 top-0 z-50 px-6 pt-5">
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between rounded-xl border border-border bg-background/40 px-5 py-2.5 backdrop-blur-md">
+      <nav className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 rounded-xl border border-border bg-background/40 px-3 py-2 backdrop-blur-md sm:px-5 sm:py-2.5">
           <img
             src={logoAsset.url}
             alt="PRODSA GROUP LLC"
-            className="h-[46px] w-auto object-contain"
+            className="h-[32px] w-auto shrink-0 object-contain sm:h-[46px]"
           />
           <div className="hidden gap-7 text-sm md:flex">
             {NAV.map((item) => (
@@ -259,19 +259,19 @@ function Index() {
               Catalog
             </a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <a
               href="https://prodsa-supply.square.site"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-foreground transition-colors hover:text-brand md:hidden"
+              className="text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:text-brand sm:text-sm md:hidden"
             >
               Catalog
             </a>
             <button
               type="button"
               onClick={() => scrollToId("contact")}
-              className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90 sm:px-5 sm:py-2 sm:text-sm"
             >
               Become a Partner
             </button>
