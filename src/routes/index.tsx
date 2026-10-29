@@ -259,15 +259,7 @@ function Index() {
               Catalog
             </a>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4">
-            <a
-              href="https://prodsa-supply.square.site"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:text-brand sm:text-sm md:hidden"
-            >
-              Catalog
-            </a>
+          <div className="flex items-center">
             <button
               type="button"
               onClick={() => scrollToId("contact")}
@@ -343,6 +335,14 @@ function Index() {
             >
               Learn More
             </button>
+            <a
+              href="https://prodsa-supply.square.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-[10px] border border-border bg-background/40 px-8 py-3.5 text-[15px] font-semibold text-foreground backdrop-blur-sm transition-colors hover:bg-primary hover:text-primary-foreground md:hidden"
+            >
+              Catalog
+            </a>
             <a
               href="#contact"
               onClick={(e) => {
