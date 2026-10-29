@@ -263,7 +263,7 @@ function Index() {
             <button
               type="button"
               onClick={() => scrollToId("contact")}
-              className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90 sm:px-5 sm:py-2 sm:text-sm"
+              className="hidden rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90 sm:px-5 sm:py-2 sm:text-sm md:inline-block"
             >
               Become a Partner
             </button>
