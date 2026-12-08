@@ -14,20 +14,25 @@ import portAsset from "@/assets/port-sunset.png.asset.json";
 import highwayAsset from "@/assets/highway.webp.asset.json";
 import heroVideoAsset from "@/assets/hero.mp4.asset.json";
 
+// Set this to your Formspree (or similar) form endpoint, e.g. "https://formspree.io/f/xxxxxxxx".
+// Leave empty and both forms below will tell visitors honestly that the form isn't connected yet,
+// instead of showing a fake "message sent" confirmation.
+const FORM_ENDPOINT = "";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PRODSA GROUP Landing" },
+      { title: "PRODSA GROUP LLC | Wholesale Distribution & Supply" },
       {
         name: "description",
         content:
-          "PRODSA GROUP LLC connects brands, authorized distributors and global digital channels through scalable commerce and distribution solutions.",
+          "PRODSA GROUP LLC is a U.S.-based wholesale distribution and supply company connecting manufacturers, brands and authorized distributors with commercial buyers.",
       },
-      { property: "og:title", content: "PRODSA GROUP Landing" },
+      { property: "og:title", content: "PRODSA GROUP LLC | Wholesale Distribution & Supply" },
       {
         property: "og:description",
         content:
-          "Global distribution, digital commerce and international logistics for growing brands.",
+          "Wholesale purchasing, product sourcing and commercial distribution for manufacturers, suppliers and business buyers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -36,21 +41,21 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const HERO_TEXT = ["Powering Brands Through", "Intelligent Distribution."];
+const HERO_TEXT = ["Wholesale Distribution", "& Supply."];
 const CHAR_DELAY = 30;
 
 const TAGS = [
-  "Online Retail",
-  "Digital Distribution",
-  "Ecommerce Channels",
-  "Global Distribution",
-  "Retail Expansion",
+  "Wholesale Purchasing",
+  "Product Sourcing",
+  "Supplier Partnerships",
+  "Commercial Distribution",
+  "Market Expansion",
 ];
 
 const SERVICES = [
   {
-    title: "Authorized Distribution",
-    body: "Structured, compliant distribution built on direct relationships with brands and authorized suppliers.",
+    title: "Wholesale Purchasing",
+    body: "Commercial purchasing of products from manufacturers, brands and wholesale distributors.",
     icon: (
       <>
         <path d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3z" />
@@ -59,8 +64,8 @@ const SERVICES = [
     ),
   },
   {
-    title: "Brand Partnerships",
-    body: "Long-term alliances designed around a brand's goals for reach, positioning and growth.",
+    title: "Supplier Partnerships",
+    body: "Building professional and sustainable business relationships with manufacturers and suppliers.",
     icon: (
       <>
         <circle cx="9" cy="12" r="5" />
@@ -69,8 +74,8 @@ const SERVICES = [
     ),
   },
   {
-    title: "Digital Commerce",
-    body: "Scalable ecommerce channel operations that extend a brand's digital footprint.",
+    title: "Product Sourcing",
+    body: "Identifying quality products and developing reliable sourcing relationships across multiple product categories.",
     icon: (
       <>
         <circle cx="12" cy="12" r="8" />
@@ -134,6 +139,67 @@ const SERVICES = [
   },
 ];
 
+const PRODUCT_CATEGORIES = [
+  {
+    title: "Construction & Industrial Supplies",
+    body: "Materials and equipment sourced for construction and industrial commercial buyers.",
+    icon: (
+      <>
+        <path d="M4 21V9l8-5 8 5v12" />
+        <path d="M9 21v-6h6v6" />
+      </>
+    ),
+  },
+  {
+    title: "Safety & Personal Protective Equipment",
+    body: "PPE and safety products sourced from qualified manufacturers and suppliers.",
+    icon: (
+      <>
+        <path d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3z" />
+      </>
+    ),
+  },
+  {
+    title: "Tools & Hardware",
+    body: "Commercial and industrial tools and hardware for wholesale distribution.",
+    icon: (
+      <>
+        <path d="M14.7 6.3a4 4 0 0 1-5.3 5.3L4 17l3 3 5.4-5.4a4 4 0 0 1 5.3-5.3l-2.3 2.3-2-2z" />
+      </>
+    ),
+  },
+  {
+    title: "Home Improvement",
+    body: "Home improvement products sourced for commercial and retail distribution channels.",
+    icon: (
+      <>
+        <path d="M4 11.5L12 5l8 6.5" />
+        <path d="M6 10v9h12v-9" />
+      </>
+    ),
+  },
+  {
+    title: "Electronics & Accessories",
+    body: "Consumer and commercial electronics accessories sourced for wholesale supply.",
+    icon: (
+      <>
+        <rect x="5" y="4" width="14" height="16" rx="2" />
+        <path d="M9 18h6" />
+      </>
+    ),
+  },
+  {
+    title: "General Merchandise",
+    body: "A broad range of general merchandise categories, based on supplier availability.",
+    icon: (
+      <>
+        <rect x="4" y="7" width="16" height="13" rx="1" />
+        <path d="M4 11h16M9 7V5a3 3 0 0 1 6 0v2" />
+      </>
+    ),
+  },
+];
+
 const REASONS = [
   { title: "Trusted Partnerships", body: "Relationships built on reliability, not transactions." },
   { title: "Scalable Distribution", body: "Infrastructure that grows with demand." },
@@ -176,16 +242,62 @@ const PROCESS = [
 ];
 
 const NAV = [
-  { id: "who", label: "Who We Are" },
-  { id: "what", label: "What We Do" },
-  { id: "why", label: "Why Us" },
-  { id: "process", label: "Process" },
+  { id: "about", label: "About Us" },
+  { id: "business", label: "Our Business" },
+  { id: "products", label: "Product Categories" },
+  { id: "partners", label: "Supplier Partnerships" },
+  { id: "contact", label: "Contact" },
 ];
+
+type SubmitStatus = "idle" | "sending" | "success" | "error" | "not_configured";
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" });
+  window.scrollTo({
+    top: el.getBoundingClientRect().top + window.scrollY - 76,
+    behavior: "smooth",
+  });
+}
+
+async function submitToFormEndpoint(form: HTMLFormElement): Promise<SubmitStatus> {
+  if (!FORM_ENDPOINT) return "not_configured";
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new FormData(form),
+    });
+    return res.ok ? "success" : "error";
+  } catch {
+    return "error";
+  }
+}
+
+function FormStatusNote({ status }: { status: SubmitStatus }) {
+  if (status === "not_configured") {
+    return (
+      <p className="mt-3 text-[13px] text-muted-foreground">
+        This form isn&apos;t connected yet — please email{" "}
+        <a href="mailto:info@prodsagroup.com" className="text-brand-light hover:underline">
+          info@prodsagroup.com
+        </a>{" "}
+        directly in the meantime.
+      </p>
+    );
+  }
+  if (status === "error") {
+    return (
+      <p className="mt-3 text-[13px] text-muted-foreground">
+        Something went wrong sending your message. Please try again or email{" "}
+        <a href="mailto:info@prodsagroup.com" className="text-brand-light hover:underline">
+          info@prodsagroup.com
+        </a>
+        .
+      </p>
+    );
+  }
+  return null;
 }
 
 function Index() {
@@ -193,7 +305,8 @@ function Index() {
   const [sub, setSub] = useState(false);
   const [cta, setCta] = useState(false);
   const [tagline, setTagline] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [contactStatus, setContactStatus] = useState<SubmitStatus>("idle");
+  const [partnerStatus, setPartnerStatus] = useState<SubmitStatus>("idle");
 
   useEffect(() => {
     const timers = [
@@ -221,9 +334,16 @@ function Index() {
     };
   }, []);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setContactStatus("sending");
+    setContactStatus(await submitToFormEndpoint(e.currentTarget));
+  };
+
+  const handlePartnerSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setPartnerStatus("sending");
+    setPartnerStatus(await submitToFormEndpoint(e.currentTarget));
   };
 
   return (
@@ -262,10 +382,10 @@ function Index() {
           <div className="flex items-center">
             <button
               type="button"
-              onClick={() => scrollToId("contact")}
+              onClick={() => scrollToId("partners")}
               className="hidden rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90 sm:px-5 sm:py-2 sm:text-sm md:inline-block"
             >
-              Become a Partner
+              Partner With Us
             </button>
           </div>
         </div>
@@ -304,7 +424,7 @@ function Index() {
                       transitionDelay: `${lineIndex * line.length * CHAR_DELAY + charIndex * CHAR_DELAY}ms`,
                     }}
                   >
-                    {ch === " " ? "\u00A0" : ch}
+                    {ch === " " ? " " : ch}
                   </span>
                 ))}
               </div>
@@ -314,8 +434,8 @@ function Index() {
             className="mx-auto mb-8 max-w-[56ch] text-lg text-muted-foreground transition-opacity duration-1000"
             style={{ opacity: sub ? 1 : 0 }}
           >
-            We connect brands, authorized distributors and global digital channels through scalable
-            commerce and distribution solutions.
+            PRODSA GROUP LLC focuses on wholesale purchasing, product sourcing and building reliable
+            commercial relationships with manufacturers, brands and suppliers.
           </p>
           <div
             className="flex flex-wrap justify-center gap-4 transition-opacity duration-1000"
@@ -323,17 +443,17 @@ function Index() {
           >
             <button
               type="button"
-              onClick={() => scrollToId("contact")}
+              onClick={() => scrollToId("partners")}
               className="rounded-[10px] bg-primary px-8 py-3.5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Become a Partner
+              Partner With Us
             </button>
             <button
               type="button"
-              onClick={() => scrollToId("who")}
+              onClick={() => scrollToId("business")}
               className="rounded-[10px] border border-border bg-background/40 px-8 py-3.5 text-[15px] font-semibold text-foreground backdrop-blur-sm transition-colors hover:bg-primary hover:text-primary-foreground"
             >
-              Learn More
+              Explore Our Business
             </button>
             <a
               href="https://prodsa-supply.square.site"
@@ -353,7 +473,6 @@ function Index() {
             >
               Book a 15-Min Call
             </a>
-
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-9 z-10 flex justify-center">
@@ -362,17 +481,17 @@ function Index() {
             style={{ opacity: tagline ? 1 : 0 }}
           >
             <p className="text-base font-light tracking-[0.02em]">
-              Global Distribution. Digital Commerce. International Logistics.
+              Wholesale Purchasing. Product Sourcing. Commercial Distribution.
             </p>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-[1200px] px-6">
-        {/* Who */}
-        <section id="who" className="flex flex-wrap items-center gap-14 py-[120px]">
+        {/* About */}
+        <section id="about" className="flex flex-wrap items-center gap-14 py-[120px]">
           <div className="min-w-[320px] flex-1">
-            <span className="eyebrow">Who We Are</span>
+            <span className="eyebrow">About Us</span>
             <h2 className="mt-4 max-w-[16ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
               A trusted partner behind growing brands.
             </h2>
@@ -385,14 +504,19 @@ function Index() {
               />
             </figure>
             <p className="mt-6 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
-              PRODSA GROUP LLC builds long-term commercial relationships with brands and authorized
-              distributors, expanding their presence through digital channels and international
-              distribution solutions.
+              PRODSA GROUP LLC is a U.S.-based wholesale purchasing and distribution company focused
+              on sourcing quality products, developing supplier relationships and serving commercial
+              customers.
             </p>
             <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
-              Headquartered in the United States, we operate at the intersection of retail
-              expansion, ecommerce channels and global logistics — built to scale with the partners
-              we serve.
+              We build long-term commercial relationships with manufacturers, brands and authorized
+              distributors, expanding their reach through structured wholesale distribution and
+              reliable commercial supply.
+            </p>
+            <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+              Headquartered in the United States, we operate at the intersection of wholesale
+              purchasing, supplier partnerships and commercial distribution — built to scale with
+              the partners we serve.
             </p>
             <p className="mt-3.5 max-w-[56ch] text-[16.5px] leading-[1.7] text-muted-foreground">
               Behind every partnership is a team that treats your brand&apos;s growth as our own.
@@ -443,16 +567,13 @@ function Index() {
               </figure>
             ))}
           </div>
-
         </section>
 
-
-
-        {/* What */}
-        <section id="what" className="pb-[120px] pt-16">
-          <span className="eyebrow">What We Do</span>
+        {/* Our Business */}
+        <section id="business" className="pb-[120px] pt-16">
+          <span className="eyebrow">Our Business Solutions</span>
           <h2 className="mt-4 max-w-[20ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
-            End-to-end distribution, engineered for scale.
+            End-to-end wholesale distribution, engineered for scale.
           </h2>
           <div className="mt-13 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
             {SERVICES.map((s, i) => (
@@ -481,6 +602,39 @@ function Index() {
           </div>
         </section>
 
+        {/* Product Categories */}
+        <section id="products" className="pb-[120px] pt-10">
+          <span className="eyebrow">Product Categories</span>
+          <h2 className="mt-4 max-w-[22ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
+            Categories we source and distribute.
+          </h2>
+          <p className="mt-4 max-w-[60ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+            Product categories reflect our sourcing and distribution interests. Availability varies.
+          </p>
+          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
+            {PRODUCT_CATEGORIES.map((c) => (
+              <div key={c.title} className="glass-card rounded-2xl p-7">
+                <div className="flex size-11 items-center justify-center rounded-[10px] bg-brand/15 text-brand-light">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {c.icon}
+                  </svg>
+                </div>
+                <h3 className="mb-2 mt-4 text-[17px] font-medium">{c.title}</h3>
+                <p className="text-[13.5px] text-muted-foreground">{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Why */}
         <section id="why" className="pb-[120px] pt-10">
           <span className="eyebrow">Why Work With Us</span>
@@ -500,10 +654,7 @@ function Index() {
             </div>
           </div>
         </section>
-
       </div>
-
-
 
       {/* Freight banner */}
       <section className="relative h-[420px] overflow-hidden">
@@ -588,6 +739,90 @@ function Index() {
           </div>
         </section>
 
+        {/* Supplier Partnerships */}
+        <section id="partners" className="pb-[120px] pt-5">
+          <div className="flex flex-wrap gap-14">
+            <div className="min-w-[300px] flex-1">
+              <span className="eyebrow">Become a Supplier Partner</span>
+              <h2 className="mt-4 max-w-[18ch] text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.015em]">
+                Let&apos;s Build a Strong Business Relationship.
+              </h2>
+              <p className="mt-5 max-w-[52ch] text-[16.5px] leading-[1.7] text-muted-foreground">
+                PRODSA GROUP welcomes opportunities to establish commercial relationships with
+                manufacturers, brands and wholesale distributors. If you represent a brand or supply
+                business looking to grow through a reliable distribution partner, we&apos;d like to
+                hear from you.
+              </p>
+            </div>
+            <div className="min-w-[320px] flex-1">
+              {partnerStatus === "success" ? (
+                <div className="glass-card rounded-2xl p-8">
+                  <h3 className="mb-2 font-medium">Thank you.</h3>
+                  <p className="text-[14.5px] text-muted-foreground">
+                    Your message has been received. Our team will be in touch shortly.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handlePartnerSubmit} className="flex flex-col gap-3.5">
+                  <input type="hidden" name="_subject" value="New Supplier Partnership Inquiry" />
+                  <input
+                    type="text"
+                    name="company_name"
+                    placeholder="Company Name"
+                    required
+                    className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <input
+                    type="text"
+                    name="contact_person"
+                    placeholder="Contact Person"
+                    required
+                    className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <input
+                    type="email"
+                    name="business_email"
+                    placeholder="Business Email"
+                    required
+                    className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <input
+                    type="tel"
+                    name="phone_number"
+                    placeholder="Phone Number"
+                    className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <input
+                    type="text"
+                    name="company_website"
+                    placeholder="Company Website"
+                    className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <input
+                    type="text"
+                    name="product_categories"
+                    placeholder="Product Categories"
+                    className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <textarea
+                    name="message"
+                    rows={4}
+                    placeholder="Message"
+                    className="resize-y rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
+                  />
+                  <button
+                    type="submit"
+                    disabled={partnerStatus === "sending"}
+                    className="rounded-lg bg-primary py-3 text-[14.5px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+                  >
+                    {partnerStatus === "sending" ? "Sending…" : "Become a Supplier"}
+                  </button>
+                  <FormStatusNote status={partnerStatus} />
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* CTA */}
@@ -621,7 +856,8 @@ function Index() {
               Start a conversation.
             </h2>
             <p className="mt-4.5 max-w-[44ch] text-[15.5px] leading-[1.7] text-muted-foreground">
-              Tell us about your brand or distribution goals — a member of our team will follow up.
+              Tell us about your brand, products or distribution goals — a member of our team will
+              follow up.
             </p>
             <div className="mt-7 flex flex-col gap-3.5">
               <div className="flex items-center gap-3">
@@ -679,7 +915,7 @@ function Index() {
             </div>
           </div>
           <div className="min-w-[320px] flex-1">
-            {submitted ? (
+            {contactStatus === "success" ? (
               <div className="glass-card rounded-2xl p-8">
                 <h3 className="mb-2 font-medium">Thank you.</h3>
                 <p className="text-[14.5px] text-muted-foreground">
@@ -687,35 +923,42 @@ function Index() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+              <form onSubmit={handleContactSubmit} className="flex flex-col gap-3.5">
+                <input type="hidden" name="_subject" value="New General Inquiry" />
                 <input
                   type="text"
+                  name="full_name"
                   placeholder="Full Name"
                   required
                   className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
                 />
                 <input
                   type="text"
+                  name="company"
                   placeholder="Company"
                   className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
                 />
                 <input
                   type="email"
+                  name="email"
                   placeholder="Email"
                   required
                   className="rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
                 />
                 <textarea
+                  name="message"
                   rows={4}
                   placeholder="Message"
                   className="resize-y rounded-lg border border-input bg-foreground/5 px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-brand"
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-primary py-3 text-[14.5px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                  disabled={contactStatus === "sending"}
+                  className="rounded-lg bg-primary py-3 text-[14.5px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
                 >
-                  Send Message
+                  {contactStatus === "sending" ? "Sending…" : "Send Message"}
                 </button>
+                <FormStatusNote status={contactStatus} />
               </form>
             )}
           </div>
